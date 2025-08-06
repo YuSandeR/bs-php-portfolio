@@ -1,74 +1,102 @@
+<?php
+	include 'dbcon.php';
+	
+	if ($_SERVER["REQUEST_METHOD"] === "POST") {
+			// Trim and retrieve inputs
+			$name = trim($_POST["ProductName"] ?? '');
+			$description = trim($_POST["Description"] ?? '');
+			$price = $_POST["Price"] ?? '';
+			$stock = $_POST["Stock"] ?? '';
+			$category = trim($_POST["Category"] ?? '');
+			
+			$query = "INSERT INTO Products (ProductName, Description, Price, Stock, Category) VALUES ('$name','$description','$price','$stock','$category')";
+			if ($conn->query($query)){
+				header ("Location: index-shop.php");
+			} else {
+				echo "Error: ".$conn -> error;
+			}
+
+			/*
+			if (empty($name) || strlen($name)<3) {
+				$errors[] = "Product name is required (3 or more characters).";
+			}
+
+			if (empty($description)) {
+				$errors[] = "Description is required.";
+			}
+
+			if (!is_numeric($price) || $price <= 0) {
+				$errors[] = "Price must be a number greater than 0.";
+			}
+
+			if (empty($category)) {
+				$errors[] = "Category is required.";
+			}
+
+			// Display errors or success
+			if (count($errors) > 0) {
+				echo "<h3>Validation Errors:</h3><ul>";
+				foreach ($errors as $error) {
+					echo "<li>" . htmlspecialchars($error) . "</li>";
+				}
+				echo "</ul><a href='javascript:history.back()'>Go Back</a>";
+			} else {
+				// All good: Display submitted data
+				echo "<h3>Product Submitted Successfully!</h3>";
+				echo "<p><strong>Name:</strong> " . htmlspecialchars($name) . "</p>";
+				echo "<p><strong>Description:</strong> " . htmlspecialchars($description) . "</p>";
+				echo "<p><strong>Price:</strong> $" . htmlspecialchars(number_format($price, 2)) . "</p>";
+				echo "<p><strong>Category:</strong> " . htmlspecialchars($category) . "</p>";
+				echo "<a href='javascript:history.back()'>Submit Another</a>";
+			}*/
+		} else {
+			echo "Invalid request method.";
+		}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Product Form</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="style.css" rel="stylesheet">
+<?php include 'myhead.php'; 
+?>
+<title>Insert Product</title>
 </head>
 <body>
 
-	<nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top" id="navtop">
-	  <div class="container" style="max-width: 1140px;">
-		<a class="navbar-brand" href="index.html"><em>YuSandeR</em></a>
-		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-		  <span class="navbar-toggler-icon"></span>
-		</button>
-		<div class="collapse navbar-collapse" id="navbarSupportedContent">
-		  <ul class="navbar-nav me-auto mb-2 mb-lg-0" id="navtop-navs">
-			<li class="nav-item">
-			  <a class="nav-link active" aria-current="page" href="index.html#header">Header</a>
-			</li>
-			<li class="nav-item">
-			  <a class="nav-link" href="index.html#biodata">Biodata</a>
-			</li>
-			<li class="nav-item dropdown">
-			  <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-				Portfolio
-			  </a>
-			  <ul class="dropdown-menu" id="ddown-list">
-				<li><a class="dropdown-item" href="index.html#portfolio">All Projects</a></li>
-				<li><hr class="dropdown-divider"></li>
-				<li><a class="dropdown-item" href="index.html#portfolio">Project 1</a></li>
-				<li><a class="dropdown-item" href="index.html#portfolio">Project 2</a></li>
-				<li><a class="dropdown-item" href="index.html#portfolio">Project 3</a></li>
-			  </ul>
-			</li>
-			<li class="nav-item">
-			  <a class="nav-link" href="index-shop.html" style="color: #FFD800;">Shop</a>
-			</li>
-		  </ul>
-			<button class="btn btn-outline-secondary" type="submit" id="resumecv-btn">Download CV</button>
-		</div>
-	  </div>
-	</nav>
+<?php include 'mynav.php' ?>
 
 <div class="container my-5">
   <h2 class="mb-4">Add Product</h2>
-  <form action="process.php" method="POST">
+  <form method="POST">
     <div class="mb-3">
-      <label for="name" class="form-label">Product Name</label>
-      <input type="text" class="form-control" id="name" name="name">
+      <label for="ProductName" class="form-label">Product Name</label>
+      <input type="text" class="form-control" id="ProductName" name="ProductName">
     </div>
 
     <div class="mb-3">
-      <label for="description" class="form-label">Description</label>
-      <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+      <label for="Description" class="form-label">Description</label>
+      <textarea class="form-control" id="Description" name="Description" rows="3"></textarea>
     </div>
 
     <div class="mb-3">
-      <label for="price" class="form-label">Price ($)</label>
-      <input type="number" step="0.01" class="form-control" id="price" name="price" required>
+      <label for="Price" class="form-label">Price ($)</label>
+      <input type="number" step="0.01" min="0" class="form-control" id="Price" name="Price" required>
     </div>
 
     <div class="mb-3">
-      <label for="category" class="form-label">Category</label>
-      <select class="form-select" id="category" name="category">
+      <label for="Stock" class="form-label">Stock</label>
+      <input type="number" step="1" min="0" class="form-control" id="Stock" name="Stock" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="Category" class="form-label">Category</label>
+      <select class="form-select" id="Category" name="Category">
         <option value="">Choose a category</option>
         <option value="Electronics">Electronics</option>
         <option value="Clothing">Clothing</option>
         <option value="Books">Books</option>
+        <option value="Video Games">Video Games</option>
+        <option value="Shows">Shows</option>
         <option value="Other">Other</option>
       </select>
     </div>
