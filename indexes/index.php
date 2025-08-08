@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<?php include 'myhead.php' ?>
+	<?php include '../php/myhead.php' ?>
 	<title>Y's Biodata Profile Page</title>
 </head>
 <body>
 
     <!-- Navigation Menu -->
 	
-	<?php include 'mynav.php' ?>
+	<?php include '../php/mynav.php' ?>
 
     <!-- Section 1: Title and Picture -->
 	<div class="container-xxl py-5">
@@ -24,7 +24,7 @@
 			  <a href="#learnfurther" class="btn btn-outline-primary btn-lg mt-3">Hire me now!</a>
 			</div>
 			<div class="col-md-6 text-center">
-			  <img class="img-fluid shadow" src="myim.jpg" alt="Profile Image" style="border-radius: 100%;">
+			  <img class="img-fluid shadow" src="../public-images/myim.jpg" alt="Profile Image" style="border-radius: 100%;">
 			</div>
 		  </div>
 		</section>
@@ -125,7 +125,7 @@
 		</section>
 
 		<!-- Section 3: Portfolio -->
-		<section class="portfolio" id="portfolio" style="scroll-margin-top: 80px;">
+		<section class="portfolio" id="portfolio" style="margin-top: 100px; scroll-margin-top: 80px;">
 		
 			<div>
 				<h1 class="display-2 fw-bold" style="text-align: center;">My Portfolio</h1>
@@ -134,13 +134,13 @@
 			<div id="carouselExample" class="carousel slide d-none d-md-flex">
 			  <div class="container carousel-inner w-50 h-auto">
 				<div class="carousel-item active" style="text-align: center;">
-				  <img src="DriveSurvive.png" class="d-block w-100" alt="...">
+				  <img src="../public-images/DriveSurvive.png" class="d-block w-100" alt="...">
 				</div>
 				<div class="carousel-item">
-				  <img src="DRIVABLEseries.jpg" class="d-block w-100" alt="...">
+				  <img src="../public-images/DRIVABLEseries.jpg" class="d-block w-100" alt="...">
 				</div>
 				<div class="carousel-item">
-				  <img src="petualangan santri.png" class="d-block w-100" alt="...">
+				  <img src="../public-images/petualangan santri.png" class="d-block w-100" alt="...">
 				</div>
 			  </div>
 			  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
@@ -152,30 +152,27 @@
 				<span class="visually-hidden">Next</span>
 			  </button>
 			</div>
-		
-		
+			
 			<div class="portflist">
 				<div>
-					<img src="DriveSurvive.png" style="width: 200px;">
+					<img src="../public-images/DriveSurvive.png" style="width: 200px;">
 					<h3>Project 1</h3>
 					<p>Project desc</p>
 				</div>
 				<div>
-					<img src="DRIVABLEseries.jpg" style="width: 200px;">
+					<img src="../public-images/DRIVABLEseries.jpg" style="width: 200px;">
 					<h3>Project 2</h3>
 					<p>Project desc</p>
 				</div>
 				<div>	
-					<img src="petualangan santri.png" style="width: 200px;">
+					<img src="../public-images/petualangan santri.png" style="width: 200px;">
 					<h3>Project 3</h3>
 					<p>Project desc</p>
 				</div>
 			</div>
 		</section>
 	</div>
-		<section id="copyright">
-			<p style="text-align: center;">© 2025 YuSandeR. All Rights Reserved.</p>
-		</section>
+		<?php include '../php/mycopyright.php'?>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

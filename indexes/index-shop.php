@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<?php include 'myhead.php';
-	include 'dbcon.php';
+	<?php include '../php/myhead.php';
 	$query = "SELECT * FROM Products";
 	$result = $conn->query($query);
 	?>
@@ -20,7 +19,7 @@
 <body>
 
 <?php 
-include 'mynav.php';
+include '../php/mynav.php';
 ?>
 
   <div class="container-xxl mt-5">
@@ -62,14 +61,14 @@ include 'mynav.php';
 				<div class='row align-items-center'>
 					<div class='col-12 col-md-6'>
 					  <div class='card product-card shadow-sm'>
-						<img src='#' class='card-img-top product-img' alt='#'>
+						<img src='{$row['ImagePath']}' class='card-img-top product-img' alt='#'>
 						<div class='card-body'>
 							<h5 class='card-title'>{$row['ProductName']}</h5>
 							<p class='card-text'>{$row['Description']}</p>
 							<p class='card-text fw-bold'>$ {$row['Price']}</p>
 							<a href='cart.php' class='btn btn-success'>Add to Cart</a>
-							<a href='update.php?ID={$row['ID']}' class='btn btn-warning'>Edit</a>
-							<a href='delete.php?ID={$row['ID']}' class='btn btn-danger'>Delete</a>
+							<a href='index-update.php?ID={$row['ID']}' class='btn btn-warning'>Edit</a>
+							<a href='../php/delete.php?ID={$row['ID']}' class='btn btn-danger'>Delete</a>
 						</div>
 					  </div>
 					</div>
@@ -86,13 +85,8 @@ include 'mynav.php';
 	?>
 	
   </div>
-
-  </div>
   
-  
-	<section id="copyright">
-		<p style="text-align: center;">© 2025 YuSandeR. All Rights Reserved.</p>
-	</section>
+	<?php include '../php/mycopyright.php';?>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
